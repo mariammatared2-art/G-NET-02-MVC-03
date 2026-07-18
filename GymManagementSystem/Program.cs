@@ -1,11 +1,10 @@
-using GymManagementSystem.DAL.Repositories.Classes;
-using GymManagementSystem.DAL.Repositories.Interfaces;
-using GymManagementSystem.DbContexts;
+using GymManagementSystem.DAL.Data.DbContexts;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
-
-namespace GymManagementSystem
+using GymManagementSystem.DAL.Repositories;
+using GymManagementSystem.DAL.Repositories.Interfaces;
+using GymManagementSystem.BLL.services.Interfaces;
+using GymManagementSystem.BLL.services.Classes;
+namespace GymManagementSystem.DAL.Repositories.Classes
 {
     public class Program
     {
@@ -16,14 +15,14 @@ namespace GymManagementSystem
 
             //Add services to the container.
             builder.Services.AddControllersWithViews();
-            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            //builder.Services.AddKeyedScoped<IPlanRepository, PlanRepository>();
-            //builder.Services.AddTransient<IPlanRepository, PlanRepository>();
-            //builder.Services.AddSingleton<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddDbContext<GymDbContext>(Options =>
             {
                 Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+
+
 
             var app = builder.Build();
             // Configure the HTTP request pipeline.

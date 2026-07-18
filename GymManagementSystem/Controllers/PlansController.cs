@@ -1,22 +1,20 @@
-﻿using GymManagementSystem.DAL.Repositories.Classes;
+﻿using GymManagementSystem.DAL.Data.DbContexts;
+using GymManagementSystem.DAL.Data.Models;
 using GymManagementSystem.DAL.Repositories.Interfaces;
-using GymManagementSystem.DbContexts;
+using GymManagementSystem.PL.Controllers;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 
 namespace GymManagementSystem.Controllers
 {
     #region Plans
     public class PlansController : Controller
     {
-        private readonly IPlanRepository _planRepo;
+        private readonly IGenericRepository<Plan> _planRepo;
         private readonly GymDbContext _dbContext;
-        public PlansController(IPlanRepository planrepo )
-        {
+        public PlansController(IGenericRepository<Plan> planrepo) =>
             //_planRepo = new PlanRepository();
-            _planRepo= planrepo;
-        }
+            _planRepo = planrepo;
+
         public async Task<IActionResult> Index(CancellationToken ct )
         {
             var plans = await _planRepo.GetALLAsync(ct: ct);
