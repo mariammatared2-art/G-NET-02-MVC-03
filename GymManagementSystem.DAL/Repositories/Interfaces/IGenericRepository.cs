@@ -13,9 +13,12 @@ namespace GymManagementSystem.DAL.Repositories.Interfaces
     {
         Task<IEnumerable<T>> GetALLAsync(bool tracking = false, CancellationToken ct = default);
         Task<T?> GetByIdAsync(int id, CancellationToken ct = default);
-        Task<int> AddAsync(T entity, CancellationToken ct = default);
-        Task<int> UpdateAsync(T entity, CancellationToken ct = default);
-        Task<int> DeleteAsync(T entity, CancellationToken ct = default);
+        void AddAsync(T entity);
+        void UpdateAsync(T entity, CancellationToken ct);
+        void DeleteAsync(T entity, CancellationToken ct);
         Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken ct = default);
+        Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, bool tracking = false, CancellationToken ct = default);
+        Task<IEnumerable<Plan>> GetALLAsync(CancellationToken ct);
+        void UpdateAsync(Plan plan);
     }
 }

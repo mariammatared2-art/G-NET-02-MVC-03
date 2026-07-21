@@ -12,6 +12,7 @@ namespace GymManagementSystem.DAL.Data.Models
         public Specialties Specialties { get; set; }
         #region Relationships
         public ICollection<Session> Sessions { get; set; } = default!;
+        public required string Specialites { get; set; }
         #endregion
 
     }

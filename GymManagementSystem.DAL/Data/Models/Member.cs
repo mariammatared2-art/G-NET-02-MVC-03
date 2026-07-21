@@ -13,6 +13,7 @@ namespace GymManagementSystem.DAL.Data.Models
         public HealthRecord HealthRecord { get; set; }= default!;
         public ICollection<Membership> Memberships { get; set; } = default!;
         public ICollection<Booking> Bookings { get; set; } = default!;
+        public int MemberId { get; set; }
         #endregion
 
     }
